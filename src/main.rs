@@ -1,5 +1,6 @@
-use handsaw::data_structures::stack::Stack;
+use handsaw::examples::*;
 
 fn main() {
-    
+    stack_example();
+    queue_example();
 }

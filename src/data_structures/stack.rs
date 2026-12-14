@@ -16,11 +16,11 @@ impl<T> Stack<T> {
 
     pub fn push(&mut self, val: T) {
 
-        let new_node = Box::new(Node {
+        let new_node:Box<Node<T>> = Box::new(Node {
             element: val,
             next: self.top.take(),
         });
-
+        
         self.top = Some(new_node);
     }
 
