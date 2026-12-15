@@ -21,7 +21,11 @@ pub fn heap_example() {
 
     h.print_all();
 
-    heapsort(&mut h);
+    heapsort_asc(&mut h);
+
+    h.print_all();
+
+    heapsort_dsc(&mut h);
 
     h.print_all();
 
