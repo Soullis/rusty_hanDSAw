@@ -1,4 +1,5 @@
 use crate::data_structures::Heap;
+use num_traits::Bounded;
 
 // MAX
 
@@ -90,7 +91,7 @@ pub fn build_min_heap<T: PartialOrd>(h: &mut Heap<T>) {
 }
 
 
-pub fn heapsort_dsc<T: PartialOrd + std::fmt::Display>(h: &mut Heap<T>) {
+pub fn heapsort_dsc<T: PartialOrd>(h: &mut Heap<T>) {
     let mut size: usize = h.len();
     build_min_heap(h);
     for i in (1..size).rev() {
@@ -98,4 +99,72 @@ pub fn heapsort_dsc<T: PartialOrd + std::fmt::Display>(h: &mut Heap<T>) {
         h.swap(0, i);
         min_heapify!(h, 0, size);
     }
+}
+
+// PRIORITY QUEUES MAX
+
+pub fn heap_extract_max<T: PartialOrd>(h: &mut Heap<T>) -> Option<T> {
+    let size: usize = h.len() - 1;
+    if size < 0 {
+        return None;
+    }
+
+    let last = size;
+    h.swap(0, last);
+    let max = h.pop();
+
+    max_heapify(h, 0, h.len());
+    return max;
+}
+
+pub fn heap_increase_key<T: PartialOrd>(h: &mut Heap<T>, mut i: usize, k: T) {
+    if k < h[i] {
+        return;
+    }
+
+    h[i] = k;
+    
+    while i > 0 && h[h.get_parent(i)] < h[i] {
+        h.swap(i, h.get_parent(i));
+        i = h.get_parent(i);
+    }
+}
+
+pub fn max_heap_insert<T: PartialOrd + Bounded>(h: &mut Heap<T>, k: T) {
+    h.push(T::min_value());
+    heap_increase_key(h, h.len() - 1, k);
+}
+
+// PRIORITY QUEUES MIN
+
+pub fn heap_extract_min<T: PartialOrd>(h: &mut Heap<T>) -> Option<T> {
+    let size: usize = h.len() - 1;
+    if size < 0 {
+        return None;
+    }
+
+    let last = size;
+    h.swap(0, last);
+    let min = h.pop();
+
+    min_heapify(h, 0, h.len());
+    return min;
+}
+
+pub fn heap_decrease_key<T: PartialOrd>(h: &mut Heap<T>, mut i: usize, k: T) {
+    if k > h[i] {
+        return;
+    }
+
+    h[i] = k;
+    
+    while i > 0 && h[h.get_parent(i)] > h[i] {
+        h.swap(i, h.get_parent(i));
+        i = h.get_parent(i);
+    }
+}
+
+pub fn min_heap_insert<T: PartialOrd + Bounded>(h: &mut Heap<T>, k: T) {
+    h.push(T::max_value());
+    heap_decrease_key(h, h.len() - 1, k);
 }

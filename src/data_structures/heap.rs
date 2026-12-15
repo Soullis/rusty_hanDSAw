@@ -1,3 +1,5 @@
+use std::ops::{Index, IndexMut};
+
 #[derive(Debug)]
 pub struct Heap<T> {
     elements: Vec<T>
@@ -25,8 +27,8 @@ impl<T> Heap<T> {
         self.elements.push(v);
     }
 
-    pub fn pop(&mut self) {
-        self.elements.pop();
+    pub fn pop(&mut self) -> Option<T> {
+        return self.elements.pop()
     }
 
     pub fn len(&self) -> usize {
@@ -36,7 +38,7 @@ impl<T> Heap<T> {
     // particular methods
 
     pub fn get_parent(&self, i: usize)  -> usize {
-        return (i / 2) - 1;
+        return (i -1) / 2;
     }
 
     pub fn get_left(&self, i: usize) -> usize {
@@ -62,6 +64,19 @@ impl<T> Heap<T> {
         }
         println!("]");
     }
-
-
 }
+
+impl<T> Index<usize> for Heap<T> {
+    type Output = T;
+
+    fn index(&self, idx: usize) -> &Self::Output {
+        &self.elements[idx]
+    }
+}
+
+impl<T> IndexMut<usize> for Heap<T> {
+    fn index_mut(&mut self, idx: usize) -> &mut Self::Output {
+        &mut self.elements[idx]
+    }
+}
+
