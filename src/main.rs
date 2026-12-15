@@ -1,4 +1,4 @@
-use handsaw::examples::*;
+use rusty_handsaw::examples::*;
 
 fn main() {
     
