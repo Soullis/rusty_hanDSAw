@@ -1,5 +1,3 @@
-mod stack;
-mod queue;
+mod heap;
 
-pub use stack::*;
-pub use queue::*;
+pub use heap::*;
